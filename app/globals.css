@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600&family=WindSong:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #d9d3cb; color: #1e1b19; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.2,.8,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.seen { opacity: 1; transform: none; }
+
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  color: rgb(255 255 255 / .6);
+  font: 26px Italiana, serif;
+  animation: float 12s linear infinite;
+  opacity: 0;
+}
+.hearts span:nth-child(1){left:8%;animation-delay:1s}.hearts span:nth-child(2){left:82%;animation-delay:4s;font-size:16px}.hearts span:nth-child(3){left:22%;animation-delay:7s}.hearts span:nth-child(4){left:67%;animation-delay:9s;font-size:19px}.hearts span:nth-child(5){left:47%;animation-delay:3s;font-size:12px}.hearts span:nth-child(6){left:92%;animation-delay:6s}.hearts span:nth-child(7){left:4%;animation-delay:10s;font-size:15px}
+
+@keyframes float {
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  15%{opacity:.55} 85%{opacity:.3}
+  100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}.hearts{display:none}}
